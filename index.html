@@ -494,7 +494,7 @@ var T={
   prev:'« ก่อนหน้า',next:'ถัดไป »',vc:'ปฏิทิน',vl:'รายการ',
   months:['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],
   ms:['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'],
-  dow:['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'],
+  dow:['จ.','อ.','พ.','พฤ.','ศ.','ส.','อา.'],
   sport:{swim:'ว่ายน้ำ',polo:'โปโลน้ำ',dive:'กระโดดน้ำ',art:'ว่ายน้ำลีลา',open:'ว่ายน้ำโอเพ่นวอเตอร์',mas:'กีฬาทางน้ำมาสเตอร์',multi:'หลายประเภทกีฬา'},lParts:'ประเภทกีฬาที่แข่งขัน',
   stat:{done:['แข่งขันเสร็จสิ้นแล้ว',0],live:['กำลังแข่งขัน · มีผลระหว่างการแข่งขัน',0],confirmed:['ยืนยันวันแข่งแล้ว',0],tbc:['รอประกาศอย่างเป็นทางการ',1],estimate:['ประมาณการ',1]},
   tierlbl:'ระดับ',tiername:function(t){return 'Tier '+t;},
@@ -515,7 +515,7 @@ var T={
   prev:'« Previous',next:'Next »',vc:'Calendar',vl:'List',
   months:['January','February','March','April','May','June','July','August','September','October','November','December'],
   ms:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
-  dow:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
+  dow:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
   sport:{swim:'Swimming',polo:'Water Polo',dive:'Diving',art:'Artistic Swimming',open:'Open Water Swimming',mas:'Masters Aquatics',multi:'Multi-sport'},lParts:'Sports on the programme',
   stat:{done:['Completed',0],live:['In progress · interim results',0],confirmed:['Dates confirmed',0],tbc:['Awaiting official announcement',1],estimate:['Estimated',1]},
   tierlbl:'Tier',tiername:function(t){return 'Tier '+t;},
@@ -920,7 +920,7 @@ Array.prototype.forEach.call(document.querySelectorAll('input[name="prnm"]'),fun
 /* calendar */
 var cal=$('cal');
 function weeksOf(y,m){
-  var first=Date.UTC(y,m,1),dow=dt(first).getUTCDay(),start=first-dow*864e5,out=[];
+  var first=Date.UTC(y,m,1),dow=(dt(first).getUTCDay()+6)%7,start=first-dow*864e5,out=[];
   var last=Date.UTC(y,m+1,0);
   for(var s=start;s<=last;s+=7*864e5){var w=[];for(var i=0;i<7;i++)w.push(s+i*864e5);out.push(w);}
   return out;
